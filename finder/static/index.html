@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saudi Arabia people to message</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;1,6..72,500&family=Outfit:wght@380;500;640&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14110e;
+      --paper: #f6f0e6;
+      --card: #fffaf2;
+      --line: #e4d8c4;
+      --muted: #6d6254;
+      --vermillion: #c23a2b;
+      --harbor: #1c5c57;
+      --good: #2f6b45;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: Outfit, sans-serif; }
+    body {
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(201, 137, 45, 0.12), transparent 28%),
+        radial-gradient(circle at 92% 0%, rgba(194, 58, 43, 0.08), transparent 24%),
+        linear-gradient(#f6f0e6, #efe6d6);
+    }
+    header {
+      padding: 36px 28px 18px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--vermillion);
+      font-weight: 640;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: Newsreader, serif;
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 0.92;
+      margin: 0;
+      max-width: 16ch;
+    }
+    h1 em { font-style: italic; color: var(--harbor); }
+    .lede { max-width: 44ch; color: var(--muted); margin: 0; line-height: 1.5; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    button, .ghost {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 640;
+      cursor: pointer;
+    }
+    #scanBtn { background: var(--ink); color: var(--paper); }
+    #scanBtn[disabled] { opacity: 0.6; cursor: wait; }
+    .ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); text-decoration: none; display: inline-flex; align-items: center; }
+    .stats {
+      max-width: 1180px;
+      margin: 10px auto 0;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat { background: var(--card); border: 1px solid var(--line); padding: 16px 18px 14px; }
+    .stat b { display: block; font-family: Newsreader, serif; font-size: 30px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .toolbar {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      padding: 0 28px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input, select {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 11px 14px;
+      font: inherit;
+    }
+    input { min-width: min(100%, 280px); flex: 1; }
+    main { max-width: 1180px; margin: 18px auto 60px; padding: 0 28px; display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 82px 1fr auto;
+      gap: 18px;
+      align-items: start;
+    }
+    .score {
+      width: 82px;
+      height: 82px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-family: Newsreader, serif;
+      font-size: 28px;
+      background: #f3ead8;
+    }
+    .meta { color: var(--muted); font-size: 13px; margin: 6px 0 10px; }
+    .card h2 { margin: 0; font-size: 22px; line-height: 1.15; font-family: Newsreader, serif; font-weight: 650; }
+    .reasons { margin: 0; padding-left: 18px; color: var(--muted); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .chip {
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #f7f0e3;
+    }
+    .type-individual { color: var(--good); border-color: #b7d2c0; background: #eef6f0; }
+    .open { color: var(--vermillion); font-weight: 640; text-decoration: none; white-space: nowrap; }
+    .status { padding: 28px; border: 1px dashed var(--line); color: var(--muted); text-align: center; }
+    footer { max-width: 1180px; margin: 0 auto 36px; padding: 0 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 800px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="kicker">Saudi Arabia · people you can message</p>
+      <h1>Individuals, not job boards.</h1>
+    </div>
+    <div>
+      <p class="lede">Public LinkedIn, X, Facebook, Threads, and Reddit posts from the last week where a person is asking for a developer. Open their profile and message them directly.</p>
+      <div class="actions">
+        <button id="scanBtn" type="button">Find people now</button>
+        <a class="ghost" href="https://www.linkedin.com/search/results/content/?keywords=Saudi%20Arabia%20looking%20for%20a%20developer%20OR%20need%20a%20programmer%20OR%20hire%20a%20freelancer&sortBy=%22date_posted%22" target="_blank" rel="noreferrer">Open LinkedIn</a>
+        <a class="ghost" href="https://x.com/search?q=%22Saudi%20Arabia%22%20OR%20Riyadh%20(%22need%20a%20developer%22%20OR%20%22looking%20for%20a%20developer%22%20OR%20%22need%20a%20programmer%22)&src=typed_query&f=live" target="_blank" rel="noreferrer">Open X</a>
+        <a class="ghost" href="https://www.facebook.com/search/posts?q=Saudi%20Arabia%20need%20a%20developer%20OR%20looking%20for%20a%20programmer" target="_blank" rel="noreferrer">Open Facebook</a>
+        <a class="ghost" href="/api/leads" download="leads.json">Export JSON</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><b id="total">0</b><span>People found</span></div>
+    <div class="stat"><b id="linkedin">0</b><span>LinkedIn</span></div>
+    <div class="stat"><b id="social">0</b><span>Other social</span></div>
+    <div class="stat"><b id="updated">—</b><span>Last scan</span></div>
+  </section>
+
+  <div class="toolbar">
+    <input id="q" placeholder="Filter by name, skill, or post" />
+    <select id="source">
+      <option value="">All platforms</option>
+    </select>
+  </div>
+
+  <p class="status" id="status">No saved people yet. Click Find people now.</p>
+  <main id="results"></main>
+  <footer>
+    Old job-board data was removed. This now looks for individual people only. LinkedIn and most social sites block automated profile scraping, so use Open LinkedIn / X / Facebook while logged in, then message the person directly. Public posts from this week still appear here when search engines allow them.
+  </footer>
+
+  <script>
+    let payload = { leads: [] };
+    const $ = (id) => document.getElementById(id);
+
+    function render() {
+      const query = $("q").value.toLowerCase();
+      const source = $("source").value;
+      const leads = (payload.leads || []).filter((lead) => {
+        const hay = [lead.title, lead.poster, lead.summary, lead.contact, lead.platform, lead.source].join(" ").toLowerCase();
+        if (query && !hay.includes(query)) return false;
+        if (source && (lead.platform || lead.source) !== source) return false;
+        return true;
+      });
+
+      $("total").textContent = payload.total || 0;
+      $("linkedin").textContent = payload.linkedin || 0;
+      $("social").textContent = payload.social || 0;
+      $("updated").textContent = payload.generated_at ? new Date(payload.generated_at).toLocaleTimeString() : "—";
+
+      const sources = [...new Set((payload.leads || []).map((lead) => lead.platform || lead.source))];
+      const current = $("source").value;
+      $("source").innerHTML = `<option value="">All platforms</option>` + sources.map((name) => `<option value="${name}">${name}</option>`).join("");
+      $("source").value = current;
+
+      if (!leads.length) {
+        $("results").innerHTML = "";
+        $("status").hidden = false;
+        $("status").textContent = payload.total ? "No people match these filters." : "No saved people yet. Click Find people now.";
+        return;
+      }
+
+      $("status").hidden = true;
+      $("results").innerHTML = leads.map((lead) => `
+        <article class="card">
+          <div class="score">${lead.score}</div>
+          <div>
+            <h2>${escapeHtml(lead.poster)}</h2>
+            <p class="meta">${escapeHtml(lead.platform || lead.source)} · ${escapeHtml(lead.location)}${lead.posted ? " · " + escapeHtml(lead.posted) : ""}${lead.contact ? " · " + escapeHtml(lead.contact) : ""}</p>
+            <p>${escapeHtml(lead.summary || lead.title)}</p>
+            <ul class="reasons">${(lead.reasons || []).map((reason) => `<li>${escapeHtml(reason)}</li>`).join("")}</ul>
+            <div class="chips">
+              <span class="chip type-individual">Individual</span>
+              <span class="chip">${escapeHtml(lead.platform || lead.source)}</span>
+              ${(lead.skills || []).map((skill) => `<span class="chip">${escapeHtml(skill)}</span>`).join("")}
+            </div>
+          </div>
+          <a class="open" href="${lead.url}" target="_blank" rel="noreferrer">Message</a>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    async function loadSaved() {
+      const response = await fetch("/api/leads");
+      payload = await response.json();
+      render();
+    }
+
+    $("scanBtn").addEventListener("click", async () => {
+      $("scanBtn").disabled = true;
+      $("scanBtn").textContent = "Searching social posts…";
+      $("status").hidden = false;
+      $("status").textContent = "Looking for public LinkedIn and social posts from this week.";
+      try {
+        const response = await fetch("/api/scan", { method: "POST" });
+        payload = await response.json();
+        render();
+      } catch (error) {
+        $("status").textContent = "Scan failed. Check the terminal and try again.";
+      } finally {
+        $("scanBtn").disabled = false;
+        $("scanBtn").textContent = "Find people now";
+      }
+    });
+
+    ["q", "source"].forEach((id) => $(id).addEventListener("input", render));
+    loadSaved();
+  </script>
+</body>
+</html>
